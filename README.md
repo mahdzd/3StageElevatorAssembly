@@ -75,5 +75,33 @@ This project simulates a real elevator behavior for **GF, F1, F2**:
    - If current floor is requested → door open sequence + clear that floor request.
    - Else choose direction and move one floor per cycle (GOUP/GODOWN). :contentReference[oaicite:14]{index=14}
 
-## Repository Structure (suggested)
+
+## Build & Run (CodeWarrior)
+
+1. Open the project in **Freescale CodeWarrior for HCS12**.
+2. Build the project.
+3. Connect the HCS12 board and start **Debug/Download**.
+4. Verify:
+   - Press any internal/external floor button → request should be registered.
+   - Elevator moves one floor at a time with correct LED + LCD direction.
+   - On arrival → red LED + door sound + floor display.
+   - Turn potentiometer past threshold → movement blocked + alarm until safe. :contentReference[oaicite:15]{index=15}
+
+## Testing Notes (What we validated)
+
+- Requests are always captured correctly through the interrupt routine.
+- Movement direction and floor-by-floor stepping are consistent.
+- Arrival sequence clears requests correctly.
+- Multiple simultaneous requests are served in correct priority order.
+- Overweight mode blocks motion until the load returns to normal. :contentReference[oaicite:16]{index=16}
+
+## Team
+
+- Dana Hachem  
+- Danny Bukarroum  
+- Mahdi Zein Al Din  
+- Patrick Saliba :contentReference[oaicite:17]{index=17}
+
+## License
+For academic use in COE324. Follow LAU academic integrity rules.
 
